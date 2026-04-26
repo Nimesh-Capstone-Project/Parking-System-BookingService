@@ -1,0 +1,18 @@
+name: Booking Service CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: Nimesh-Capstone-Project/Parking-System/.github/workflows/reusable-ci.yaml@master
+    with:
+      release_tag: ${{ github.sha }}
+      image_name: booking-service
+      dockerfile_path: .
+    secrets: inherit
